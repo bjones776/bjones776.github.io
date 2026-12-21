@@ -30,8 +30,12 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 
 ## Adding pictures
 
-Make an `images/` folder, upload your files there, then in a page use:
+1. Shrink the photo to about 1600px wide at https://squoosh.app (this also strips location data).
+2. On GitHub, open the `images/` folder → **Add file → Upload files** → commit.
+3. Open `js/pictures.js` → ✏️ pencil → add a line inside `PHOTOS`:
 
-```html
-<img src="images/my-photo.jpg" alt="what's in the photo" width="400">
+```js
+{ file: 'beach.jpg', caption: 'Outer Banks, 2026' },
 ```
+
+The file name must match exactly, capital letters included. Photos show in the order listed.

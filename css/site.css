@@ -137,3 +137,74 @@ h1 { font-size: 48px; font-weight: normal; margin: 0 0 12px; letter-spacing: 2px
   .back-to-terminal { margin-top: 8px; }
   main { margin-left: 0; padding: calc(var(--banner-h) + 90px) 20px 32px; }
 }
+
+/* ----- Pictures: photo grid ----- */
+[hidden] { display: none !important; }
+main:has(.gallery) { max-width: 1200px; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 28px;
+  margin-top: 20px;
+}
+.gallery .placeholder { grid-column: 1 / -1; }
+
+/* each photo looks like a figure pinned to the blueprint */
+.photo {
+  margin: 0;
+  padding: 10px 10px 6px;
+  background: rgba(10, 35, 70, 0.55);
+  border: 1px solid var(--ink-dim);
+  cursor: zoom-in;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.photo:hover, .photo:focus { transform: translateY(-3px); border-color: var(--ink); outline: none; }
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--ink);
+  background: rgba(255, 255, 255, 0.05);
+}
+.photo figcaption { margin-top: 6px; font-size: 20px; line-height: 1.1; }
+.fig-label { color: var(--ink-dim); }
+
+/* ----- Pictures: full-size viewer ----- */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(5, 20, 45, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 50px 12px 20px;
+}
+.viewer figure { margin: 0; max-width: min(1200px, 100%); text-align: center; }
+.viewer img {
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+.viewer-caption { margin-top: 10px; font-size: 22px; }
+.viewer button {
+  font: inherit;
+  font-size: 28px;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--ink-dim);
+  padding: 4px 14px;
+  cursor: pointer;
+}
+.viewer button:hover { border-color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+.viewer-close { position: absolute; top: 12px; right: 12px; font-size: 22px !important; }
+@media (max-width: 700px) {
+  .viewer-prev, .viewer-next { position: absolute; bottom: 16px; }
+  .viewer-prev { left: 16px; }
+  .viewer-next { right: 16px; }
+  .gallery { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+}
