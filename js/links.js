@@ -2,7 +2,7 @@
 // Links live in Supabase. When you're logged in (same login as posting),
 // an "add a link" form and delete buttons appear on this page.
 
-// ✏️ Categories, in the order they show on the page
+// ✏️ Categories (shown in alphabetical order on the page)
 const LINK_CATEGORIES = [
   'games',
   'tech',
@@ -12,6 +12,8 @@ const LINK_CATEGORIES = [
   'tools',
   'online privacy',
 ];
+
+LINK_CATEGORIES.sort((a, b) => a.localeCompare(b));
 
 (function () {
   const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -40,8 +42,8 @@ const LINK_CATEGORIES = [
       return;
     }
     list.innerHTML = '';
-    // known categories first, in order, then any others
-    const cats = LINK_CATEGORIES.concat([...new Set(data.map(l => l.category))].filter(c => !LINK_CATEGORIES.includes(c)));
+    // every category, A to Z (including any old ones no longer in the list)
+    const cats = [...new Set(LINK_CATEGORIES.concat(data.map(l => l.category)))].sort((a, b) => a.localeCompare(b));
     cats.forEach(cat => {
       const section = document.createElement('section');
       section.className = 'link-section';

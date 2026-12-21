@@ -47,6 +47,8 @@
     });
   }
 
+  const scrollDown = () => { screen.scrollTop = screen.scrollHeight; };
+
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   async function ask() {
@@ -55,6 +57,7 @@
     await typeOut(QUESTION);
     inputLine.hidden = false;
     busy = false;
+    scrollDown();
     focusInput();
   }
 
@@ -183,6 +186,7 @@
     promptEl.textContent = label;
     inputLine.hidden = false;
     busy = false;
+    scrollDown();
     focusInput();
     return new Promise(resolve => { lineResolver = resolve; });
   }
@@ -213,6 +217,7 @@
     if (busy || Arcade.running) { hiddenInput.value = ''; return; }
     typed = hiddenInput.value;
     typedEl.textContent = typed;
+    scrollDown();
   });
 
   hiddenInput.addEventListener('keydown', e => {

@@ -23,6 +23,8 @@ const TABS = [
   }
 
   const current = location.pathname.split('/').pop() || 'home.html';
+  // sub-pages like interest-music.html light up their parent tab
+  const activeTab = current.startsWith('interest-') ? 'interests.html' : current;
 
   // Banner
   const banner = document.createElement('div');
@@ -43,7 +45,7 @@ const TABS = [
     const a = document.createElement('a');
     a.href = href;
     a.textContent = label;
-    if (href === current) a.classList.add('active');
+    if (href === activeTab) a.classList.add('active');
     li.appendChild(a);
     list.appendChild(li);
   });

@@ -11,6 +11,8 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 | Write content for a tab | `about.html`, `projects.html`, `interests.html`, `links.html`, `pictures.html` | replace the `<div class="placeholder">...</div>` block |
 | Post to the home feed | **bjones776.github.io/post.html** | log in, fill in what you want, publish |
 | Add a link to the Links page | the Links page while logged in | the "add a link" form at the top |
+| Write an interest page | `interest-music.html`, `interest-pokemon.html`, ... | replace the `<div class="placeholder">` block |
+| Add an interest | copy any `interest-*.html` file, rename it, then add a card in `interests.html` | |
 | Add or rename a link category | `js/links.js` | the `LINK_CATEGORIES` list |
 | Delete a feed post | the home page while logged in | `[ delete ]` on the post |
 | Change the home page heading | `home.html` | the lines inside `<main>` |
