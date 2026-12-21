@@ -16,6 +16,12 @@ const TABS = [
 ];
 
 (function () {
+  // arriving from the terminal? play the maximize animation once
+  if (sessionStorage.getItem('maximize')) {
+    sessionStorage.removeItem('maximize');
+    document.documentElement.classList.add('maximize');
+  }
+
   const current = location.pathname.split('/').pop() || 'home.html';
 
   // Banner
@@ -28,7 +34,6 @@ const TABS = [
   const nav = document.createElement('nav');
   nav.className = 'sidebar';
   nav.innerHTML = `
-    <a class="site-name" href="home.html">BOBBY<span class="blink">_</span></a>
     <button class="menu-toggle" aria-label="Toggle menu">[ menu ]</button>
     <ul></ul>
     <a class="back-to-terminal" href="index.html">&lt; logout</a>`;

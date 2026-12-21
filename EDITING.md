@@ -10,6 +10,8 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 | Add, rename or reorder sidebar tabs | `js/layout.js` | the `TABS` list |
 | Write content for a tab | `about.html`, `projects.html`, `interests.html`, `links.html`, `pictures.html` | replace the `<div class="placeholder">...</div>` block |
 | Post to the home feed | **bjones776.github.io/post.html** | log in, fill in what you want, publish |
+| Add a link to the Links page | the Links page while logged in | the "add a link" form at the top |
+| Add or rename a link category | `js/links.js` | the `LINK_CATEGORIES` list |
 | Delete a feed post | the home page while logged in | `[ delete ]` on the post |
 | Change the home page heading | `home.html` | the lines inside `<main>` |
 | Change the terminal question or the "n" error | `js/terminal.js` | `QUESTION`, and the `refuse()` function |
@@ -23,11 +25,13 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 
 - `index.html` – the landing terminal (what visitors see first)
 - `home.html` – the home page
-- `css/terminal.css`, `js/terminal.js` – terminal and matrix effect
+- `css/terminal.css`, `js/terminal.js` – terminal and the minimize/maximize intro
 - `js/arcade.js` – runs the games (canvas, controls, quit, phone buttons)
 - `js/games/` – one file per game: dino, snake, pong, rps, golf
 - `js/leaderboard.js` – top 5 scores per game
 - `js/feed.js`, `post.html`, `js/post.js` – the home feed and your private posting page
+- `js/links.js` – the Links directory
+- `js/cursor.js` – retro cursor and matrix trail
 - `js/viewer.js` – full-size photo viewer (Pictures tab + feed)
 - `js/config.js` – Supabase URL and public key
 - `js/vendor/supabase.js` – Supabase's library (don't edit)

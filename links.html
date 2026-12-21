@@ -12,11 +12,26 @@
 <body>
   <main>
     <h1>Links</h1>
-    <div class="placeholder">
-      <p>[ UNDER CONSTRUCTION ]</p>
-      <p>This section is still on the drawing board.</p>
-    </div>
+    <p class="dim">// corners of the internet I think are valuable, cool or fun</p>
+    <nav id="link-jump" class="link-jump"></nav>
+
+    <!-- Only shown when you're logged in -->
+    <form id="link-form" class="panel link-form" hidden>
+      <p class="dim">// add a link</p>
+      <label>category <select name="category"></select></label>
+      <label>name <input type="text" name="name" maxlength="120" required></label>
+      <label>url <input type="url" name="url" placeholder="https://..." required></label>
+      <label>description <input type="text" name="description" maxlength="500"></label>
+      <button type="submit">[ add link ]</button>
+      <p id="link-status" class="status"></p>
+    </form>
+
+    <div id="link-list" class="link-list"></div>
   </main>
   <script src="js/layout.js"></script>
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/links.js"></script>
+  <script src="js/cursor.js"></script>
 </body>
 </html>

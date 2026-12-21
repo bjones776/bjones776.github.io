@@ -118,12 +118,23 @@ body {
   .quick-buttons { display: flex; }
 }
 
-/* Matrix rain sits over everything */
-.matrix-canvas {
+/* ----- minimize / maximize when entering the site ----- */
+.terminal { transition: transform 0.45s cubic-bezier(.6,0,.9,.4), opacity 0.45s; }
+.terminal.minimizing { transform: translateY(46vh) scale(0.06, 0.04); opacity: 0.4; }
+.quick-buttons { transition: opacity 0.3s; }
+
+.zoom-window {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
   z-index: 10;
-  transition: opacity 0.6s;
+  transform-origin: 50% 50%;
+  border: 2px solid #eaf4ff;
+  background-color: #1d4e89;
+  background-image:
+    linear-gradient(rgba(255,255,255,.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.22) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
 }
+.zoom-outline { background: none; border: 1px solid #eaf4ff; }

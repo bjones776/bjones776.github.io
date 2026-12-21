@@ -79,7 +79,7 @@
     await typeOut('ACCESS GRANTED.');
     await typeOut('Loading...', 'dim');
     await wait(300);
-    runMatrix(() => { window.location.href = HOME_PAGE; });
+    openSite();
   }
 
   async function refuse() {
@@ -237,46 +237,30 @@
     run(btn.dataset.cmd);
   });
 
-  // ---- matrix rain ----
-  function runMatrix(onDone) {
-    const canvas = document.getElementById('matrix-canvas');
-    const ctx = canvas.getContext('2d');
-    canvas.hidden = false;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF';
-    const size = 18;
-    const columns = Math.ceil(canvas.width / size);
-    // each column starts at a random height above the screen
-    const drops = Array.from({ length: columns }, () => -Math.random() * 30);
-
-    const start = performance.now();
-    const DURATION = 3200;
-
-    terminal.style.opacity = '0';     // fade the terminal away under the rain
+  // ---- minimize the terminal, maximize the site ----
+  function openSite() {
+    // 1. the terminal window shrinks down to the bottom of the screen
     quickButtons.style.opacity = '0';
+    terminal.classList.add('minimizing');
 
-    function frame(now) {
-      const t = now - start;
-      // translucent black wipes old frames so characters leave trails
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.font = size + 'px monospace';
-      for (let i = 0; i < columns; i++) {
-        const y = drops[i] * size;
-        ctx.fillStyle = Math.random() < 0.1 ? '#ccffdd' : '#33ff66';
-        ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * size, y);
-        drops[i] += 1;
-        if (y > canvas.height && Math.random() > 0.95) drops[i] = 0;
+    setTimeout(() => {
+      // 2. a blueprint "window" zooms open from where the terminal went,
+      //    with a few outline frames trailing behind like an old desktop
+      for (let i = 0; i <= 3; i++) {   // window first, outlines drawn on top
+        const f = document.createElement('div');
+        f.className = i === 0 ? 'zoom-window' : 'zoom-window zoom-outline';
+        document.body.appendChild(f);
+        f.animate([
+          { transform: 'translateY(42vh) scale(0.06, 0.04)', opacity: i === 0 ? 1 : 0.9 },
+          { transform: 'none', opacity: i === 0 ? 1 : 0 },
+        ], { duration: 520, delay: i * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }); // outlines lag behind
       }
-      if (t < DURATION) requestAnimationFrame(frame);
-      else {
-        canvas.style.opacity = '0';
-        setTimeout(onDone, 600);
-      }
-    }
-    requestAnimationFrame(frame);
+      // 3. once it fills the screen, load the home page (same colors, so it's seamless)
+      setTimeout(() => {
+        sessionStorage.setItem('maximize', '1');
+        window.location.href = HOME_PAGE;
+      }, 560);
+    }, 450);
   }
 
   // ---- go ----
