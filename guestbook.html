@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guestbook | Bobby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=202612210239">
+</head>
+<body>
+  <main>
+    <h1>Guestbook</h1>
+    <p class="dim">// you were here. leave a note</p>
+
+    <form id="sign-form" class="panel guestbook-form">
+      <label>name <input type="text" name="name" maxlength="40" required></label>
+      <label>message <textarea name="message" rows="3" maxlength="500" required></textarea></label>
+      <!-- bots fill in every field; people never see this one -->
+      <label class="hp" aria-hidden="true">website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <button type="submit">[ sign ]</button>
+      <p id="sign-status" class="status"></p>
+    </form>
+
+    <div id="entries" class="entries"></div>
+  </main>
+  <script src="js/layout.js?v=202612210239"></script>
+  <script src="js/vendor/supabase.js?v=202612210239"></script>
+  <script src="js/config.js?v=202612210239"></script>
+  <script src="js/guestbook.js?v=202612210239"></script>
+  <script src="js/cursor.js?v=202612210239"></script>
+</body>
+</html>

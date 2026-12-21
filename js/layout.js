@@ -13,6 +13,7 @@ const TABS = [
   ['Interests', 'interests.html'],
   ['Links', 'links.html'],
   ['Pictures', 'pictures.html'],
+  ['Guestbook', 'guestbook.html'],
 ];
 
 (function () {

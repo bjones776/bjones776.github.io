@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=202612210218">
+  <link rel="stylesheet" href="css/site.css?v=202612210239">
 </head>
 <body>
   <main>
@@ -15,24 +15,42 @@
     <div class="bio">
       <p>Hello! My name is Bobby and this is my corner of the internet. This is a place for me to share things that I find interesting, enjoy, or create.</p>
       <p>I am an engineer with way too many hobbies and interests, and this site is a reflection of that. Some ideas may be unfinished, or straight up terrible but that's okay, nothing can ever be perfect.</p>
-      <p>Feel free to look around, sign the guestbook, and reach out to me about anything! Here are the other places I live on the internet:</p>
+      <p>Feel free to look around, sign the <a href="guestbook.html">guestbook</a>, and reach out to me about anything! Here are the other places I live on the internet:</p>
 
-      <!-- The email is put together by a script so spam bots can't read it from the page -->
-      <p class="contact">email: <a id="email" data-user="bjonesea15" data-domain="gmail.com">[ loading ]</a></p>
-
-      <!-- ✏️ Add your other places here: copy a <li> line and change the link and name -->
+      <!-- ✏️ Your other places online. Copy a <li> line to add one; order here = order on the page.
+           The email is put together by a script so spam bots can't read it from the page. -->
       <ul class="elsewhere">
-        <li><a href="https://github.com/bjones776" target="_blank" rel="noopener">GitHub</a> <span class="dim">bjones776</span></li>
+        <li><span class="el-label">email</span> <a id="email" data-user="bjonesea15" data-domain="gmail.com">[ loading ]</a></li>
+        <li><span class="el-label">GitHub</span> <a href="https://github.com/bjones776" target="_blank" rel="noopener">bjones776</a></li>
+        <li><span class="el-label">LinkedIn</span> <a href="https://www.linkedin.com/in/robert-jones-8b2599124/" target="_blank" rel="noopener">Robert Jones</a></li>
+        <li><span class="el-label">18 Birdies</span> <a href="https://18birdies.onelink.me/IdkR/i9wqawxl" target="_blank" rel="noopener">my profile</a></li>
+        <li><span class="el-label">Spotify</span> <a href="https://open.spotify.com/user/12471261" target="_blank" rel="noopener">my profile</a></li>
+        <li><span class="el-label">Concert Archives</span> <a href="https://www.concertarchives.org/bobby-jones" target="_blank" rel="noopener">bobby-jones</a></li>
+        <li><span class="el-label">Strava</span> <a href="https://strava.app.link/7cqVuUyu28b" target="_blank" rel="noopener">my profile</a></li>
+        <li><span class="el-label">eBay</span> <a href="https://www.ebay.com/usr/omega_cards_716" target="_blank" rel="noopener">Omega Cards</a></li>
+        <li><span class="el-label">Pokémon GO</span> <button class="copy-code" data-code="680309747315">6803 0974 7315</button></li>
+        <li><span class="el-label">Pokémon TCG Pocket</span> <button class="copy-code" data-code="4899937565825297">4899-9375-6582-5297</button></li>
       </ul>
     </div>
   </main>
-  <script src="js/layout.js?v=202612210218"></script>
+  <script src="js/layout.js?v=202612210239"></script>
   <script>
     const e = document.getElementById('email');
     const addr = e.dataset.user + '@' + e.dataset.domain;
     e.href = 'mailto:' + addr;
     e.textContent = addr;
+
+    // friend codes: click to copy
+    document.querySelectorAll('.copy-code').forEach(btn => {
+      btn.title = 'click to copy';
+      btn.addEventListener('click', async () => {
+        const label = btn.textContent;
+        try { await navigator.clipboard.writeText(btn.dataset.code); btn.textContent = 'copied!'; }
+        catch { btn.textContent = btn.dataset.code; }
+        setTimeout(() => { btn.textContent = label; }, 1200);
+      });
+    });
   </script>
-  <script src="js/cursor.js?v=202612210218"></script>
+  <script src="js/cursor.js?v=202612210239"></script>
 </body>
 </html>

@@ -13,6 +13,7 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 | Add a link to the Links page | the Links page while logged in | the "add a link" form at the top |
 | Add an image to an interest card | `images/interests/` | upload `music.jpg`, `pokemon.jpg`, `star-wars.jpg`... (exact names) |
 | Edit your bio or add places you're online | `about.html` | the `<p>` paragraphs, and `<li>` lines under `elsewhere` |
+| Delete a guestbook entry | the Guestbook page while logged in | `[ delete ]` on the entry |
 | Write an interest page | `interest-music.html`, `interest-pokemon.html`, ... | replace the `<div class="placeholder">` block |
 | Add an interest | copy any `interest-*.html` file, rename it, then add a card in `interests.html` | |
 | Add or rename a link category | `js/links.js` | the `LINK_CATEGORIES` list |
@@ -35,6 +36,7 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 - `js/leaderboard.js` – top 5 scores per game
 - `js/feed.js`, `post.html`, `js/post.js` – the home feed and your private posting page
 - `js/links.js` – the Links directory
+- `guestbook.html`, `js/guestbook.js` – the guestbook
 - `js/cursor.js` – retro cursor and matrix trail
 - `js/viewer.js` – full-size photo viewer (Pictures tab + feed)
 - `js/config.js` – Supabase URL and public key
