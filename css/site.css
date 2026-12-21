@@ -414,3 +414,11 @@ html.maximize main { animation-delay: 0.12s; }
 @media (max-width: 700px) {
   .elsewhere li { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* ----- Options ----- */
+.options fieldset { padding: 12px 16px; }
+.options legend { padding: 0 6px; font-size: 24px; }
+.panel label.radio { flex-direction: row; align-items: center; gap: 10px; }
+.radio input { accent-color: #eaf4ff; width: 18px; height: 18px; margin: 0; }
+.radio .dim { font-size: 18px; }
+.options .note { margin: 4px 0 0; font-size: 18px; }

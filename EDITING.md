@@ -13,6 +13,7 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 | Add a link to the Links page | the Links page while logged in | the "add a link" form at the top |
 | Add an image to an interest card | `images/interests/` | upload `music.jpg`, `pokemon.jpg`, `star-wars.jpg`... (exact names) |
 | Edit your bio or add places you're online | `about.html` | the `<p>` paragraphs, and `<li>` lines under `elsewhere` |
+| Add a visitor option or easter egg toggle | `js/options.js` + `options.html` | add a default, then a control |
 | Delete a guestbook entry | the Guestbook page while logged in | `[ delete ]` on the entry |
 | Write an interest page | `interest-music.html`, `interest-pokemon.html`, ... | replace the `<div class="placeholder">` block |
 | Add an interest | copy any `interest-*.html` file, rename it, then add a card in `interests.html` | |
@@ -37,7 +38,8 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 - `js/feed.js`, `post.html`, `js/post.js` – the home feed and your private posting page
 - `js/links.js` – the Links directory
 - `guestbook.html`, `js/guestbook.js` – the guestbook
-- `js/cursor.js` – retro cursor and matrix trail
+- `options.html`, `js/options.js` – visitor options (saved in their browser)
+- `js/cursor.js` – the standard / matrix / lightsaber cursors
 - `js/viewer.js` – full-size photo viewer (Pictures tab + feed)
 - `js/config.js` – Supabase URL and public key
 - `js/vendor/supabase.js` – Supabase's library (don't edit)

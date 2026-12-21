@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Options | Bobby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=202612210316">
+</head>
+<body>
+  <main>
+    <h1>Options</h1>
+    <p class="dim">// make the site yours. saved in this browser</p>
+
+    <form class="panel options">
+      <fieldset>
+        <legend>cursor</legend>
+        <label class="radio"><input type="radio" name="cursor" value="standard"> standard <span class="dim">your normal cursor</span></label>
+        <label class="radio"><input type="radio" name="cursor" value="matrix"> matrix <span class="dim">green arrow, falling code</span></label>
+        <label class="radio"><input type="radio" name="cursor" value="lightsaber"> lightsaber <span class="dim">vwoom</span></label>
+        <p class="dim note">cursors only show up when using a mouse</p>
+      </fieldset>
+    </form>
+  </main>
+  <script src="js/layout.js?v=202612210316"></script>
+  <script src="js/options.js?v=202612210316"></script>
+  <script src="js/cursor.js?v=202612210316"></script>
+  <script>
+    // tick the saved choice, and save + apply a new one right away
+    document.querySelectorAll('input[name="cursor"]').forEach(r => {
+      r.checked = r.value === Options.get('cursor');
+      r.addEventListener('change', () => Options.set('cursor', r.value));
+    });
+  </script>
+</body>
+</html>
