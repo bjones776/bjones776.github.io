@@ -7,17 +7,32 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=202612210206">
+  <link rel="stylesheet" href="css/site.css?v=202612210218">
 </head>
 <body>
   <main>
     <h1>About Me</h1>
-    <div class="placeholder">
-      <p>[ UNDER CONSTRUCTION ]</p>
-      <p>This section is still on the drawing board.</p>
+    <div class="bio">
+      <p>Hello! My name is Bobby and this is my corner of the internet. This is a place for me to share things that I find interesting, enjoy, or create.</p>
+      <p>I am an engineer with way too many hobbies and interests, and this site is a reflection of that. Some ideas may be unfinished, or straight up terrible but that's okay, nothing can ever be perfect.</p>
+      <p>Feel free to look around, sign the guestbook, and reach out to me about anything! Here are the other places I live on the internet:</p>
+
+      <!-- The email is put together by a script so spam bots can't read it from the page -->
+      <p class="contact">email: <a id="email" data-user="bjonesea15" data-domain="gmail.com">[ loading ]</a></p>
+
+      <!-- ✏️ Add your other places here: copy a <li> line and change the link and name -->
+      <ul class="elsewhere">
+        <li><a href="https://github.com/bjones776" target="_blank" rel="noopener">GitHub</a> <span class="dim">bjones776</span></li>
+      </ul>
     </div>
   </main>
-  <script src="js/layout.js?v=202612210206"></script>
-  <script src="js/cursor.js?v=202612210206"></script>
+  <script src="js/layout.js?v=202612210218"></script>
+  <script>
+    const e = document.getElementById('email');
+    const addr = e.dataset.user + '@' + e.dataset.domain;
+    e.href = 'mailto:' + addr;
+    e.textContent = addr;
+  </script>
+  <script src="js/cursor.js?v=202612210218"></script>
 </body>
 </html>

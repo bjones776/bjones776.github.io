@@ -12,6 +12,7 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 | Post to the home feed | **bjones776.github.io/post.html** | log in, fill in what you want, publish |
 | Add a link to the Links page | the Links page while logged in | the "add a link" form at the top |
 | Add an image to an interest card | `images/interests/` | upload `music.jpg`, `pokemon.jpg`, `star-wars.jpg`... (exact names) |
+| Edit your bio or add places you're online | `about.html` | the `<p>` paragraphs, and `<li>` lines under `elsewhere` |
 | Write an interest page | `interest-music.html`, `interest-pokemon.html`, ... | replace the `<div class="placeholder">` block |
 | Add an interest | copy any `interest-*.html` file, rename it, then add a card in `interests.html` | |
 | Add or rename a link category | `js/links.js` | the `LINK_CATEGORIES` list |
