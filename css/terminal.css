@@ -61,6 +61,7 @@ body {
   flex: 1;
   padding: 14px 18px;
   overflow-y: auto;
+  scrollbar-color: #1f9e40 #050805;
   text-shadow: 0 0 4px rgba(51, 255, 102, 0.6);
 }
 
@@ -83,11 +84,11 @@ body {
   font-size: 16px; /* stops iOS from zooming in */
 }
 
-/* Dino game lives inside the terminal screen */
-.dino-canvas {
+/* Games are drawn inside the terminal screen */
+.game-canvas {
   display: block;
   width: 100%;
-  height: 220px;
+  touch-action: none; /* dragging on the game shouldn't scroll the page */
   margin-top: 8px;
   border-top: 1px dashed var(--green-dim);
   border-bottom: 1px dashed var(--green-dim);
@@ -105,10 +106,13 @@ body {
   padding: 8px 18px;
   min-width: 64px;
 }
-/* while the game runs, swap the normal buttons for jump / quit */
-.quick-buttons .game-btn { display: none; }
-body.dino-running .quick-buttons button { display: none; }
-body.dino-running .quick-buttons .game-btn { display: inline-block; min-width: 120px; }
+/* while a game runs, swap the normal buttons for that game's controls */
+.game-buttons { display: none !important; }
+@media (pointer: coarse) {
+  body.game-running #quick-buttons { display: none; }
+  body.game-running .game-buttons { display: flex !important; }
+}
+.game-buttons button { touch-action: none; user-select: none; -webkit-user-select: none; }
 .quick-buttons button:active { background: #143a14; }
 @media (pointer: coarse) {
   .quick-buttons { display: flex; }

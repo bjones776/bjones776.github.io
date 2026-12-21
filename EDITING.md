@@ -12,13 +12,20 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 | Change the home page text | `home.html` | the lines inside `<main>` |
 | Change the terminal question or the "n" error | `js/terminal.js` | `QUESTION`, and the `refuse()` function |
 | Add a terminal command | `js/terminal.js` | add an entry to `COMMANDS` |
+| Tweak a game (speed, holes, lives) | `js/games/<game>.js` | numbers near the top of `create()` |
+| Connect or change the shared leaderboard | `js/leaderboard.js` | `SUPABASE_URL` and `SUPABASE_KEY` at the top |
+| Wipe a leaderboard | Supabase > Table Editor > `scores` | delete the rows |
 | Change colors or the blueprint grid | `css/site.css` | the variables at the top (`--paper`, `--ink`...) |
 
 ## Files
 
 - `index.html` – the landing terminal (what visitors see first)
 - `home.html` – the home page
-- `css/terminal.css`, `js/terminal.js`, `js/dino.js` – terminal, matrix effect and dino game
+- `css/terminal.css`, `js/terminal.js` – terminal and matrix effect
+- `js/arcade.js` – runs the games (canvas, controls, quit, phone buttons)
+- `js/games/` – one file per game: dino, snake, pong, rps, golf
+- `js/leaderboard.js` – top 5 scores per game (Supabase, or this browser if not set up)
+- `setup/supabase.sql` – the one-time database setup for the leaderboard
 - `css/site.css`, `js/layout.js` – blueprint style, banner and sidebar shared by every other page
 
 ## Adding pictures

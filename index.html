@@ -18,10 +18,10 @@
     <div id="screen" class="screen">
       <div id="output" class="output"></div>
       <div id="input-line" class="input-line">
-        <span class="prompt">guest@bobby:~$</span>
+        <span id="prompt" class="prompt">guest@bobby:~$</span>
         <span id="typed" class="typed"></span><span class="cursor">&#9608;</span>
       </div>
-      <canvas id="dino-canvas" class="dino-canvas" hidden></canvas>
+      <canvas id="game-canvas" class="game-canvas" hidden></canvas>
     </div>
     <!-- Hidden real input: captures typing and opens the keyboard on phones -->
     <input id="hidden-input" class="hidden-input" type="text"
@@ -34,14 +34,21 @@
     <button data-cmd="y">y</button>
     <button data-cmd="n">n</button>
     <button data-cmd="dino">dino</button>
+    <button data-cmd="games">games</button>
     <button data-cmd="help">help</button>
-    <button data-game="jump" class="game-btn">jump</button>
-    <button data-game="quit" class="game-btn">quit</button>
   </div>
+  <!-- Filled in by each game (arrows, jump, quit...) -->
+  <div id="game-buttons" class="quick-buttons game-buttons"></div>
 
   <canvas id="matrix-canvas" class="matrix-canvas" hidden></canvas>
 
-  <script src="js/dino.js"></script>
+  <script src="js/arcade.js"></script>
+  <script src="js/leaderboard.js"></script>
+  <script src="js/games/dino.js"></script>
+  <script src="js/games/snake.js"></script>
+  <script src="js/games/pong.js"></script>
+  <script src="js/games/rps.js"></script>
+  <script src="js/games/golf.js"></script>
   <script src="js/terminal.js"></script>
 </body>
 </html>
