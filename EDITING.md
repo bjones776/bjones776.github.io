@@ -1,0 +1,30 @@
+# How to edit your site
+
+Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, then the ✏️ pencil), commit, and the live site updates in about a minute.
+
+## Common edits
+
+| I want to... | Edit this file | What to change |
+|---|---|---|
+| Change the scrolling banner | `js/layout.js` | `BANNER_MESSAGE = '...'` near the top |
+| Add, rename or reorder sidebar tabs | `js/layout.js` | the `TABS` list |
+| Write content for a tab | `about.html`, `projects.html`, `interests.html`, `links.html`, `pictures.html` | replace the `<div class="placeholder">...</div>` block |
+| Change the home page text | `home.html` | the lines inside `<main>` |
+| Change the terminal question or the "n" error | `js/terminal.js` | `QUESTION`, and the `refuse()` function |
+| Add a terminal command | `js/terminal.js` | add an entry to `COMMANDS` |
+| Change colors or the blueprint grid | `css/site.css` | the variables at the top (`--paper`, `--ink`...) |
+
+## Files
+
+- `index.html` – the landing terminal (what visitors see first)
+- `home.html` – the home page
+- `css/terminal.css`, `js/terminal.js`, `js/dino.js` – terminal, matrix effect and dino game
+- `css/site.css`, `js/layout.js` – blueprint style, banner and sidebar shared by every other page
+
+## Adding pictures
+
+Make an `images/` folder, upload your files there, then in a page use:
+
+```html
+<img src="images/my-photo.jpg" alt="what's in the photo" width="400">
+```

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bobby's Site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/terminal.css">
+</head>
+<body>
+  <div id="terminal" class="terminal">
+    <div class="terminal-bar">
+      <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+      <span class="terminal-title">guest@bobby: ~</span>
+    </div>
+    <div id="screen" class="screen">
+      <div id="output" class="output"></div>
+      <div id="input-line" class="input-line">
+        <span class="prompt">guest@bobby:~$</span>
+        <span id="typed" class="typed"></span><span class="cursor">&#9608;</span>
+      </div>
+      <canvas id="dino-canvas" class="dino-canvas" hidden></canvas>
+    </div>
+    <!-- Hidden real input: captures typing and opens the keyboard on phones -->
+    <input id="hidden-input" class="hidden-input" type="text"
+           autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+           aria-label="Terminal input">
+  </div>
+
+  <!-- Tap buttons for phones and tablets -->
+  <div id="quick-buttons" class="quick-buttons">
+    <button data-cmd="y">y</button>
+    <button data-cmd="n">n</button>
+    <button data-cmd="dino">dino</button>
+    <button data-cmd="help">help</button>
+    <button data-game="jump" class="game-btn">jump</button>
+    <button data-game="quit" class="game-btn">quit</button>
+  </div>
+
+  <canvas id="matrix-canvas" class="matrix-canvas" hidden></canvas>
+
+  <script src="js/dino.js"></script>
+  <script src="js/terminal.js"></script>
+</body>
+</html>

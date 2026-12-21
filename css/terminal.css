@@ -1,0 +1,125 @@
+/* ---------- Landing terminal ---------- */
+:root {
+  --green: #33ff66;
+  --green-dim: #1f9e40;
+  --red: #ff5555;
+  --bg: #050805;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  color: var(--green);
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: 22px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+.terminal {
+  position: relative;
+  width: min(900px, 100%);
+  height: min(560px, 75vh);
+  background: var(--bg);
+  border: 1px solid #1a3a1a;
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(51, 255, 102, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: text;
+  transition: opacity 0.8s;
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #111;
+  border-bottom: 1px solid #1a3a1a;
+}
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+.terminal-title { margin-left: 8px; color: #888; font-size: 18px; }
+
+.screen {
+  position: relative;
+  flex: 1;
+  padding: 14px 18px;
+  overflow-y: auto;
+  text-shadow: 0 0 4px rgba(51, 255, 102, 0.6);
+}
+
+.output div { white-space: pre-wrap; word-break: break-word; min-height: 1em; }
+.output .error { color: var(--red); text-shadow: 0 0 4px rgba(255, 85, 85, 0.6); }
+.output .dim { color: var(--green-dim); }
+
+.input-line { display: flex; flex-wrap: wrap; gap: 8px; }
+.prompt { color: var(--green-dim); }
+.typed { white-space: pre; }
+.cursor { animation: blink 1s steps(1) infinite; margin-left: -8px; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.hidden-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  left: 0; bottom: 0;
+  width: 1px; height: 1px;
+  font-size: 16px; /* stops iOS from zooming in */
+}
+
+/* Dino game lives inside the terminal screen */
+.dino-canvas {
+  display: block;
+  width: 100%;
+  height: 220px;
+  margin-top: 8px;
+  border-top: 1px dashed var(--green-dim);
+  border-bottom: 1px dashed var(--green-dim);
+}
+
+/* Tap buttons: only shown on touch screens */
+.quick-buttons { display: none; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.quick-buttons button {
+  font-family: inherit;
+  font-size: 22px;
+  color: var(--green);
+  background: #0a140a;
+  border: 1px solid var(--green-dim);
+  border-radius: 6px;
+  padding: 8px 18px;
+  min-width: 64px;
+}
+/* while the game runs, swap the normal buttons for jump / quit */
+.quick-buttons .game-btn { display: none; }
+body.dino-running .quick-buttons button { display: none; }
+body.dino-running .quick-buttons .game-btn { display: inline-block; min-width: 120px; }
+.quick-buttons button:active { background: #143a14; }
+@media (pointer: coarse) {
+  .quick-buttons { display: flex; }
+}
+
+/* Matrix rain sits over everything */
+.matrix-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+  transition: opacity 0.6s;
+}
