@@ -11,6 +11,7 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 | Write content for a tab | `about.html`, `projects.html`, `interests.html`, `links.html`, `pictures.html` | replace the `<div class="placeholder">...</div>` block |
 | Post to the home feed | **bjones776.github.io/post.html** | log in, fill in what you want, publish |
 | Add a link to the Links page | the Links page while logged in | the "add a link" form at the top |
+| Add an image to an interest card | `images/interests/` | upload `music.jpg`, `pokemon.jpg`, `star-wars.jpg`... (exact names) |
 | Write an interest page | `interest-music.html`, `interest-pokemon.html`, ... | replace the `<div class="placeholder">` block |
 | Add an interest | copy any `interest-*.html` file, rename it, then add a card in `interests.html` | |
 | Add or rename a link category | `js/links.js` | the `LINK_CATEGORIES` list |
@@ -51,3 +52,9 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 ```
 
 The file name must match exactly, capital letters included. Photos show in the order listed.
+
+## If a change doesn't show up
+
+Browsers keep old copies of `.css` and `.js` files. Every page loads them with `?v=` and a number on the end
+(for example `css/site.css?v=202612210210`). Claude bumps that number on each update. If you edit a `.css` or `.js`
+file yourself, change the number in the `.html` files too, or just hard-refresh (Ctrl/Cmd+Shift+R).
