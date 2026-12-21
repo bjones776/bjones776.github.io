@@ -57,5 +57,5 @@ The file name must match exactly, capital letters included. Photos show in the o
 ## If a change doesn't show up
 
 Browsers keep old copies of `.css` and `.js` files. Every page loads them with `?v=` and a number on the end
-(for example `css/site.css?v=202612210210`). Claude bumps that number on each update. If you edit a `.css` or `.js`
+(for example `css/site.css?v=202612210210`). That number is bumped on each update. If you edit a `.css` or `.js`
 file yourself, change the number in the `.html` files too, or just hard-refresh (Ctrl/Cmd+Shift+R).
