@@ -10,12 +10,8 @@ const PHOTOS = [
 
 (function () {
   const grid = document.getElementById('gallery');
-  const viewer = document.getElementById('viewer');
-  const viewerImg = viewer.querySelector('img');
-  const viewerCaption = viewer.querySelector('.viewer-caption');
-  let current = 0;
-
   const figLabel = i => 'FIG. ' + String(i + 1).padStart(2, '0');
+  const items = PHOTOS.map((p, i) => ({ src: 'images/' + p.file, caption: `${figLabel(i)}  ${p.caption || ''}` }));
 
   if (!PHOTOS.length) {
     grid.innerHTML = '<div class="placeholder"><p>[ NO PHOTOS YET ]</p><p>Check back soon.</p></div>';
@@ -34,40 +30,8 @@ const PHOTOS = [
     cap.innerHTML = `<span class="fig-label">${figLabel(i)}</span> `;
     cap.append(photo.caption || '');
     fig.append(img, cap);
-    fig.addEventListener('click', () => open(i));
-    fig.addEventListener('keydown', e => { if (e.key === 'Enter') open(i); });
+    fig.addEventListener('click', () => Viewer.open(items, i));
+    fig.addEventListener('keydown', e => { if (e.key === 'Enter') Viewer.open(items, i); });
     grid.appendChild(fig);
-  });
-
-  function show(i) {
-    current = (i + PHOTOS.length) % PHOTOS.length;
-    const photo = PHOTOS[current];
-    viewerImg.src = 'images/' + photo.file;
-    viewerImg.alt = photo.caption || '';
-    viewerCaption.textContent = `${figLabel(current)}  ${photo.caption || ''}  (${current + 1}/${PHOTOS.length})`;
-  }
-  function open(i) { show(i); viewer.hidden = false; document.body.style.overflow = 'hidden'; }
-  function close() { viewer.hidden = true; document.body.style.overflow = ''; }
-
-  viewer.querySelector('.viewer-close').addEventListener('click', close);
-  viewer.querySelector('.viewer-prev').addEventListener('click', e => { e.stopPropagation(); show(current - 1); });
-  viewer.querySelector('.viewer-next').addEventListener('click', e => { e.stopPropagation(); show(current + 1); });
-  viewer.addEventListener('click', e => { if (e.target === viewer) close(); });   // click the dark area to close
-
-  document.addEventListener('keydown', e => {
-    if (viewer.hidden) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') show(current - 1);
-    if (e.key === 'ArrowRight') show(current + 1);
-  });
-
-  // swipe left / right on phones
-  let startX = null;
-  viewer.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
-  viewer.addEventListener('touchend', e => {
-    if (startX === null) return;
-    const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
-    startX = null;
   });
 })();

@@ -9,11 +9,13 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 | Change the scrolling banner | `js/layout.js` | `BANNER_MESSAGE = '...'` near the top |
 | Add, rename or reorder sidebar tabs | `js/layout.js` | the `TABS` list |
 | Write content for a tab | `about.html`, `projects.html`, `interests.html`, `links.html`, `pictures.html` | replace the `<div class="placeholder">...</div>` block |
-| Change the home page text | `home.html` | the lines inside `<main>` |
+| Post to the home feed | **bjones776.github.io/post.html** | log in, fill in what you want, publish |
+| Delete a feed post | the home page while logged in | `[ delete ]` on the post |
+| Change the home page heading | `home.html` | the lines inside `<main>` |
 | Change the terminal question or the "n" error | `js/terminal.js` | `QUESTION`, and the `refuse()` function |
 | Add a terminal command | `js/terminal.js` | add an entry to `COMMANDS` |
 | Tweak a game (speed, holes, lives) | `js/games/<game>.js` | numbers near the top of `create()` |
-| Connect or change the shared leaderboard | `js/leaderboard.js` | `SUPABASE_URL` and `SUPABASE_KEY` at the top |
+| Change Supabase settings | `js/config.js` | `SUPABASE_URL` and `SUPABASE_KEY` |
 | Wipe a leaderboard | Supabase > Table Editor > `scores` | delete the rows |
 | Change colors or the blueprint grid | `css/site.css` | the variables at the top (`--paper`, `--ink`...) |
 
@@ -24,7 +26,11 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 - `css/terminal.css`, `js/terminal.js` – terminal and matrix effect
 - `js/arcade.js` – runs the games (canvas, controls, quit, phone buttons)
 - `js/games/` – one file per game: dino, snake, pong, rps, golf
-- `js/leaderboard.js` – top 5 scores per game (Supabase, or this browser if not set up)
+- `js/leaderboard.js` – top 5 scores per game
+- `js/feed.js`, `post.html`, `js/post.js` – the home feed and your private posting page
+- `js/viewer.js` – full-size photo viewer (Pictures tab + feed)
+- `js/config.js` – Supabase URL and public key
+- `js/vendor/supabase.js` – Supabase's library (don't edit)
 - `supabase/migrations/` – database setup for the leaderboard (run in Supabase SQL Editor)
 - `css/site.css`, `js/layout.js` – blueprint style, banner and sidebar shared by every other page
 

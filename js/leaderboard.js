@@ -1,11 +1,9 @@
 // ---------- Leaderboard ----------
 // Top 5 scores for each game, shared by every visitor through Supabase.
-// If the two settings below are empty, scores are kept in the visitor's
+// If the settings in js/config.js are empty, scores are kept in the visitor's
 // own browser instead (handy for testing).
 
-// ✏️ From Supabase: Project Settings > API Keys (and the Connect button for the URL)
-const SUPABASE_URL = 'https://tzvuqfdljjexpiozzwtd.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_I6kInGvuYMiGL9f_psTSHw_VAUUTT0v'; // public by design; Row Level Security limits it
+// The URL and key live in js/config.js.
 
 window.Leaderboard = (function () {
   const KEEP = 5;

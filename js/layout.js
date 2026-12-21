@@ -7,6 +7,7 @@ const BANNER_MESSAGE = 'hello, world!';
 
 // ✏️ Sidebar tabs: [label, page file]
 const TABS = [
+  ['Home', 'home.html'],
   ['About Me', 'about.html'],
   ['Projects', 'projects.html'],
   ['Interests', 'interests.html'],

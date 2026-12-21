@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>New post | Bobby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <main>
+    <h1>New post</h1>
+
+    <!-- Shown when logged out -->
+    <form id="login-form" class="panel" hidden>
+      <p class="dim">// owner login</p>
+      <label>email <input type="email" id="login-email" autocomplete="username" required></label>
+      <label>password <input type="password" id="login-password" autocomplete="current-password" required></label>
+      <button type="submit">[ log in ]</button>
+      <p id="login-status" class="status"></p>
+    </form>
+
+    <!-- Shown when logged in -->
+    <form id="post-form" class="panel" hidden>
+      <p class="dim">// everything is optional, mix whatever you like <button type="button" id="logout" class="link-btn">[ log out ]</button></p>
+      <label>title <input type="text" id="title" maxlength="200"></label>
+      <label>text <textarea id="body" rows="6" maxlength="10000"></textarea></label>
+      <label>photos <input type="file" id="images" accept="image/*" multiple></label>
+      <div id="image-previews" class="previews"></div>
+      <label>video file <span class="dim">(up to 50 MB)</span> <input type="file" id="video-file" accept="video/*"></label>
+      <label>or video link <span class="dim">(YouTube, Vimeo)</span> <input type="url" id="video-url" placeholder="https://youtu.be/..."></label>
+      <fieldset>
+        <legend>link</legend>
+        <label>url <input type="url" id="link-url" placeholder="https://..."></label>
+        <label>title <input type="text" id="link-title"></label>
+        <label>note <input type="text" id="link-note"></label>
+      </fieldset>
+      <button type="submit" id="publish">[ publish ]</button>
+      <p id="post-status" class="status"></p>
+    </form>
+  </main>
+  <script src="js/layout.js"></script>
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/post.js"></script>
+</body>
+</html>
