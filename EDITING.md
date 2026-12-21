@@ -25,7 +25,7 @@ Everything is plain HTML, CSS and JavaScript. Edit a file on GitHub (click it, t
 - `js/arcade.js` – runs the games (canvas, controls, quit, phone buttons)
 - `js/games/` – one file per game: dino, snake, pong, rps, golf
 - `js/leaderboard.js` – top 5 scores per game (Supabase, or this browser if not set up)
-- `setup/supabase.sql` – the one-time database setup for the leaderboard
+- `supabase/migrations/` – database setup for the leaderboard (run in Supabase SQL Editor)
 - `css/site.css`, `js/layout.js` – blueprint style, banner and sidebar shared by every other page
 
 ## Adding pictures

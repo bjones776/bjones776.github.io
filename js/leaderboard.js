@@ -4,8 +4,8 @@
 // own browser instead (handy for testing).
 
 // ✏️ From Supabase: Project Settings > API Keys (and the Connect button for the URL)
-const SUPABASE_URL = '';   // like 'https://abcdefgh.supabase.co'
-const SUPABASE_KEY = '';   // the "publishable" key, starts with 'sb_publishable_'
+const SUPABASE_URL = 'https://tzvuqfdljjexpiozzwtd.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_I6kInGvuYMiGL9f_psTSHw_VAUUTT0v'; // public by design; Row Level Security limits it
 
 window.Leaderboard = (function () {
   const KEEP = 5;
